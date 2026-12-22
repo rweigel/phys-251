@@ -1,24 +1,62 @@
+# Printing
+
+## Basic
+
+```Python
+print(1.0)
+z = 2.0
+print(z)
+
+print([1, 2])
+z = [1, 2]
+print(z)
+```
+
+## f-strings
+
+```Python
+print(f"Here is a value: {1.0}")
+z = 2.0
+print(f"The value of z is {z}")
+
+print("Here is a list: {[1, 2]}")
+z = [1, 2]
+print(f"The value of z is {z}")
+```
+
+In the above the argument to `print()` is called an [f-string](https://docs.python.org/3/tutorial/inputoutput.html).
+
 # Numerical Calculations
 
 The following operations apply to numbers or variables (e.g., `a`, `b`) that have been assigned a number.
 
 ```
-a+b 	addition
-a−b 	subtraction
-a*b 	multiplication
-a/b 	division
-a//b    floor division
-a%b 	modulo
-−a      negation
-abs(a)  absolute value
-a**b    exponent (not a^b!)
+a+b 	 addition
+a−b 	 subtraction
+a*b 	 multiplication
+a/b 	 division
+a//b   floor division
+a % b  modulo
+−a     negation
+abs(a) absolute value
+a**b   exponent (not a^b!)
+```
+
+```Python
+a = 1
+b = 2
+z = a*b + b
+print(z) # Print raw value
+print(f"The value of z is {z}") # Formatted print
 ```
 
 There are many other [math functions](https://docs.python.org/3/library/math.html) that can be used. To use these functions, you need to `import` them, e.g.,
 
 ```Python
-import math     # Import the math module
-math.log10(100) # 2.0
+import math         # Import the math module
+b = math.log10(100)
+print(b)            # prints '2.0'
+print(f"The value of b is {b}") # prints 'The value of b is 2.0'
 ```
 
 The meaning of `import` will be covered later. For now, think of it as a way of telling Python to add new capabilities.
