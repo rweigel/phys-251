@@ -38,16 +38,17 @@ First class
 
 * Cover syllabus
 * Discord for communication; see email for invite code
-* Installing Spyder
-* Installing Python
-
-# Software
-
-I will show you how to install Python 3 on your computers the first week of class. I suggest installing the Anaconda Python Distribution, which includes Python 3 and many other Python tools such as VSCode, Spyder, NumPy, and Matplotlib.
+* Installing [Spyder Interactive Development Environment (IDE)](https://www.spyder-ide.org/download), which comes with a Python interpreter. Later, I will show you how to install additional Python packages.
+* Cover
+** Definitions: IDE, Python Interpreter, Python package, Command Line, Standard Out
+** Printing
+** Numerical calculations
 
 # Draft Schedule
 
-The first four weeks of this course involve learning the programming features that are needed to solve physical problems. The remainder of the class involves solving writing programs to solve problems encountered in a first-year undergraduate physics course (mechanics). Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. Only two numerical techniques are covered: numerical integration and numerical solutions to differential equations. The number of methods and the number of topics covered in this course is intentionally not large; an emphasis is placed on mastery and a deep understanding of fundamentals. A significant emphasis is placed on developing an intuition for how to develop a program for different types of problems, how to determine if the numerical solution is sensible, and how to predict features of the expected solution to a problem based on physical reasoning and theory.
+The first four weeks of this course involve learning the programming features that are needed to solve physical problems. The remainder of the class involves solving writing programs to solve problems encountered in a first-year undergraduate physics course (mechanics).
+
+Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. Only two numerical techniques are covered: numerical integration and numerical solutions to differential equations. The number of methods and the number of topics covered in this course is intentionally not large; an emphasis is placed on mastery and a deep understanding of fundamentals. A significant emphasis is placed on developing an intuition for how to develop a program for different types of problems, how to determine if the numerical solution is sensible, and how to predict features of the expected solution to a problem based on physical reasoning and theory.
 
 * Week 1: Overview, introduction, and software; assignment and arrays
 * Week 2: Control statements and 1-D iteration
