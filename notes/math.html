@@ -1,0 +1,772 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Basic Math</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
+  <link id="hljs-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
+  <style>
+    #toc>ol ol {
+      display: none
+    }
+
+    body {
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png")
+    }
+
+    .body {
+      display: flex;
+      min-width: 50%;
+      max-height: 100%;
+      position: absolute;
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png");
+    }
+
+    #toc {
+      flex: 0 1 auto;
+      margin-top: 0em;
+      margin-right: 1em;
+      max-width: 12em;
+      overflow: hidden auto;
+    }
+
+    #toc .toctext {
+      color: darkblue;
+    }
+
+    #toc .toctext-empty {
+      min-width: 1em;
+      border-bottom: 1px solid blue;
+    }
+
+    #toc ol {
+      margin: 0.25em 0em 0em 0.5em;
+      list-style-type: decimal;
+      padding-inline-start: 1em;
+    }
+
+    #toc a {
+      text-decoration: none;
+    }
+
+    #display {
+      flex: 1 1 80%;
+      overflow: hidden auto;
+      overflow-wrap: break-word;
+    }
+
+    #display .abstract {
+      text-align: center;
+      font-size: 100%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display .title {
+      text-align: center;
+      font-size: 150%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+      margin-bottom: 0.2em;
+    }
+
+    #display .subtitle {
+      text-align: center;
+      font-size: 120%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+    }
+
+    #display .date {
+      text-align: right;
+      color: black;
+    }
+
+    #display .block {
+      display: flex;
+      flex: 1 1 auto;
+    }
+
+    #display .block>.comment {
+      display: none;
+    }
+
+    #display .hr {
+      width: 100%;
+      height: 1px;
+      display: block;
+      margin: 0.5em;
+      border-top: 1px solid black;
+    }
+
+    #display a {
+      text-decoration-line: none;
+      text-decoration-color: black;
+      color: darkblue;
+    }
+
+    #display a.broken-internal-link {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 2px;
+      text-decoration-color: red;
+    }
+
+    #display span.broken-internal-link {
+      font-size: 0.75em;
+      color: red;
+    }
+
+    #display a:focus-visible {
+      outline: none;
+      background-color: yellow;
+    }
+
+    #display p {
+      width: 100%;
+      display: block;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display pre {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1 {
+      color: darkblue;
+      border-bottom: 2px solid darkblue;
+    }
+
+    #display h2 {
+      border-bottom: 1px solid black;
+    }
+
+    #display h3 {
+      border-bottom: 1px dotted black;
+    }
+
+    #display img {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      max-width: 100%;
+    }
+
+    figure {
+      display: block;
+      margin-block: 0em;
+      margin-inline: 0px;
+    }
+
+    details>summary {
+      font-weight: bold;
+    }
+
+    details {
+      padding-left: 0.5em;
+    }
+
+    details[open] {
+      border: 1px solid black;
+      padding: 0em 0em 0em 0.5em;
+    }
+
+    table {
+      padding: 0px;
+      display: block;
+      width: 100%;
+    }
+
+    table tr {
+      border-top: 1px solid rgb(204, 204, 204);
+      background-color: white;
+      margin: 0px;
+      padding: 0px;
+    }
+
+    table tr:nth-child(2n) {
+      background-color: rgb(248, 248, 248);
+    }
+
+    table tr th {
+      font-weight: bold;
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr td {
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr th :first-child,
+    table tr td :first-child {
+      margin-top: 0px;
+    }
+
+    table tr th :last-child,
+    table tr td :last-child {
+      margin-bottom: 0px;
+    }
+
+    #display code {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.03);
+      border-radius: 0px;
+      white-space: pre-wrap;
+    }
+
+    #display code~.line-number {
+      margin-top: 3px;
+      margin-right: 3px;
+    }
+
+    #display pre {
+      width: 100%;
+      text-indent: 0.75em;
+      margin: 0.5em 0px;
+      white-space: pre-wrap;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    #display pre code {
+      background-color: rgba(0, 0, 0, 0);
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display pre.language-python {}
+
+    #display li>div {
+      display: flex;
+    }
+
+    #display li {
+      min-height: 1em;
+      width: 100%;
+    }
+
+    #display ul {
+      width: 100%;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: 1em;
+      padding-left: 0.35em;
+    }
+
+    #display ul.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol {
+      width: 100%;
+      margin-left: 1em;
+      padding-left: 0.5em;
+    }
+
+    #display>.section>.block &>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display>.section>.block>ol.loose {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display>.section>.block>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    .inline-html .block .block-info {
+      display: none;
+    }
+
+    .inline-html {
+      width: 100%;
+    }
+
+    .section>.block ol~.block-info {}
+
+    .section>.block ul~.block-info {}
+
+    .section>.block pre~.block-info {}
+
+    .section>.block code~.block-info {}
+
+    pre .block-info {
+      font-size: 8px;
+      text-align: right;
+      text-indent: 0px;
+    }
+
+    .block-info {
+      text-align: right;
+      width: 24px;
+      font-family: monospace;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      font-size: 8px;
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      border-right: 1px solid black;
+    }
+
+    .blockquote {
+      width: 100%;
+      display: block;
+      margin: 1em;
+      border: 1px solid black;
+      padding: 1em;
+      border-radius: 0.5em;
+    }
+
+    .inline {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .latex-underline {
+      text-decoration: underline;
+    }
+
+    .katex {
+      font-size: inherit !important;
+    }
+
+    .katex-display {
+      text-align: center;
+      margin: 0em;
+      font-size: 1em !important;
+    }
+
+    .katex-display.fleqn>.katex {
+      padding-left: 0em;
+      margin: 0em;
+    }
+
+    .katex-warning {
+      border-right: 0.5em solid red;
+    }
+
+    .katex-error-expression {}
+
+    .katex-error-message {
+      color: red;
+    }
+
+    .page-break {
+      break-after: page;
+      width: 100%;
+      font-size: 0px;
+      border-top: 1px dotted black;
+    }
+
+    .solutionsfalse {
+      display: none;
+    }
+
+    .solutionstrue {
+      display: block;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+      }
+
+      @page {
+        size: auto;
+        margin: 0.5in 0.75in 0.75in;
+      }
+
+      body,
+      html {
+        margin: 0px;
+        padding: 0px;
+        color: rgb(0, 0, 0);
+        background-color: rgb(255, 255, 255);
+        overflow: auto;
+        display: inline;
+      }
+
+      .page-break {
+        border-top-width: medium;
+        border-top-style: none;
+        border-top-color: currentcolor;
+      }
+
+      .body {
+        display: inline;
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        width: 100%;
+        margin-block: 0.1em;
+      }
+
+      h1 {
+        font-size: 1.25em;
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      h2 {
+        font-size: 1.15em;
+        border-bottom: 1px solid black;
+      }
+
+      h3 {
+        font-size: 1.1em;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 1.05em;
+      }
+
+      .md-toc {
+        break-inside: avoid;
+        font-size: 14px;
+      }
+
+      pre {
+        break-inside: avoid;
+      }
+
+      p {
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+
+      #toc {
+        display: none;
+        font-size: 100%;
+        margin: 0px;
+        width: 100%;
+        overflow-y: hidden;
+        padding-left: 0px;
+        padding-right: 0px;
+      }
+
+      #display {
+        margin-left: 0em;
+        width: 100%;
+        padding-left: 0px;
+        padding-right: 0px;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        overflow-wrap: break-word;
+      }
+
+      .katex .hide-tail {
+        overflow: hidden !important;
+      }
+
+      .katex {
+        font: 1em / 1.1 KaTeX_Main, "Times New Roman", serif;
+        white-space: nowrap;
+        text-indent: 0px;
+        text-rendering: auto;
+      }
+
+      .katex-display {
+        margin-top: 0px !important;
+        font-size: 1em !important;
+      }
+    }
+  </style>
+  <script>
+    function tocClickListen() {
+      let hs = document.querySelectorAll('#toc > ol ol');
+      let el, ns;
+      for (let i = 0; i < hs.length; i++) {
+        if (hs[i].previousElementSibling) {
+          el = hs[i].previousElementSibling.firstElementChild;
+          if (el.length == 0) {
+            continue;
+          }
+          el.addEventListener('click', event => {
+            ns = event.target.parentNode.nextElementSibling;
+            if (!ns) return;
+            if (ns.style.display === 'none') {
+    ns.style.display = 'block';
+            } else
+            {
+    ns.style.display = 'none';}
+          });
+        }
+      }
+    }
+    if (
+        document.readyState === "complete" ||
+        (document.readyState !== "loading" && 
+          !document.documentElement.doScroll)
+    ) {
+      tocClickListen();
+    } else {
+      document.addEventListener("DOMContentLoaded", tocClickListen);
+    }
+  </script>
+</head>
+
+<body class="body">
+  <div id="toc" style="display: block; min-width: 5em;">
+    <ol>
+      <li>
+        <a href="#built-in-operators">
+          <span class="toctext">Built-In Operators</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#examples">
+              <span class="toctext">Examples</span>
+            </a>
+          </li>
+          <li>
+            <a href="#problems">
+              <span class="toctext">Problems</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#built-in-math-functions">
+          <span class="toctext">Built-In Math Functions</span>
+        </a>
+      </li>
+      <li>
+        <a href="#math-package-functions">
+          <span class="toctext"><code>math</code> Package Functions</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <div id="display">
+    <div class="section">
+      <div class="block">
+        <p class="title">Basic Math</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="built-in-operators" class="anchor hanchor" href="#built-in-operators"><span class="hnumber">1</span>&nbsp;<span class="htext">Built-In Operators</span></a></h1>
+      </div>
+      <div class="block">
+        <p>The following operators apply to numbers or variables assigned to a number (e.g., <code>a</code>, <code>b</code>) that have been assigned a number. (Some operators apply to other data types, which will be covered lated.)</p>
+      </div>
+      <div class="block">
+        <pre><div class="block"><code>a+b     addition</code><div class="line-number">1</div></div><div class="block"><code>a−b     subtraction</code><div class="line-number">2</div></div><div class="block"><code>a*b     multiplication</code><div class="line-number">3</div></div><div class="block"><code>a/b     division</code><div class="line-number">4</div></div><div class="block"><code>a//b    floor division (round towards -∞); Math symbol: ⌊a/b⌋</code><div class="line-number">5</div></div><div class="block"><code>a % b   modulo (remainder after division)</code><div class="line-number">6</div></div><div class="block"><code>−a      negation</code><div class="line-number">7</div></div><div class="block"><code>a**b    exponent (not a^b!)</code><div class="line-number">8</div></div></pre>
+      </div>
+      <div class="block">
+        <p>See also</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p><a href="https://realpython.com/python-operators-expressions/">Real Python</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><a href="https://www.w3schools.com/python/python_operators_arithmetic.asp">W3 Schools</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="examples" class="anchor hanchor" href="#examples"><span class="hnumber">1.1</span>&nbsp;<span class="htext">Examples</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Basic arithmetic</p>
+            </div>
+            <div class="block">
+              <pre class="language-Python"><div class="block"><code>a = <span class="hljs-number">1</span></code><div class="line-number">1</div></div><div class="block"><code>b = <span class="hljs-number">2</span></code><div class="line-number">2</div></div><div class="block"><code>z = a*b + b</code><div class="line-number">3</div></div><div class="block"><code></code><div class="line-number">4</div></div><div class="block"><code>print(z)</code><div class="line-number">5</div></div><div class="block"><code><span class="hljs-comment"># 4</span></code><div class="line-number">6</div></div><div class="block"><code></code><div class="line-number">7</div></div><div class="block"><code>print(<span class="hljs-string">f"The value of z is <span class="hljs-subst">{z}</span>"</span>)</code><div class="line-number">8</div></div><div class="block"><code><span class="hljs-comment"># The value of z is 4</span></code><div class="line-number">9</div></div><div class="block"><code></code><div class="line-number">10</div></div><div class="block"><code>print(<span class="hljs-string">f"z = <span class="hljs-subst">{a}</span>*<span class="hljs-subst">{b}</span> + <span class="hljs-subst">{b}</span> = <span class="hljs-subst">{z}</span>"</span>)</code><div class="line-number">11</div></div><div class="block"><code><span class="hljs-comment"># z = 1*2 + 2 = 4</span></code><div class="line-number">12</div></div></pre>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Modify the <code>Your code here</code> line in</p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">10</span></code></div><div class="block"><code><span class="hljs-comment"># Your code here</span></code></div></pre>
+            </div>
+            <div class="block">
+              <p>so that it prints</p>
+            </div>
+            <div class="block">
+              <pre class="language-python">x = <span class="hljs-number">10</span>; ⌊x/<span class="hljs-number">2</span>⌋ = <span class="hljs-number">0</span></pre>
+            </div>
+            <div class="block">
+              <p><em marker="_">Answer</em></p>
+            </div>
+            <div class="block">
+              <p>Non-general solution: Our print command will only be correct when <code>x = 10</code>.</p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">10</span></code></div><div class="block"><code>print(<span class="hljs-string">f"x = 10; ⌊10/2⌋ = <span class="hljs-subst">{<span class="hljs-number">10</span> % <span class="hljs-number">2</span>}</span>"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x = 10; ⌊10/2⌋ = 0</span></code></div></pre>
+            </div>
+            <div class="block">
+              <p>General solution: Works for any <code>x</code></p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">8</span></code></div><div class="block"><code>print(<span class="hljs-string">f"x = <span class="hljs-subst">{x}</span>; ⌊<span class="hljs-subst">{x}</span>/2⌋ = <span class="hljs-subst">{x % <span class="hljs-number">2</span>}</span>"</span>)</code></div><div class="block"><code><span class="hljs-comment"># x = 8; ⌊x/2⌋ = 0</span></code></div></pre>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="problems" class="anchor hanchor" href="#problems"><span class="hnumber">1.2</span>&nbsp;<span class="htext">Problems</span></a></h2>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Write a program that prints the value of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>An approximation for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.3</span></span></span></span></span></span></span></span></span></span></span></span>. Add code to the following</p>
+            </div>
+            <div class="block">
+              <pre class="language-python"><div class="block"><code>x = <span class="hljs-number">20</span></code></div><div class="block"><code><span class="hljs-comment"># Your code here</span></code></div></pre>
+            </div>
+            <div class="block">
+              <p>so that it prints</p>
+            </div>
+            <div class="block">
+              <pre class="language-text"><div class="block"><code>2^20        = 1048576</code></div><div class="block"><code>10^{0.3*20} = 1000000.0</code></div></pre>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>If I only change the first line of your answer to part 2. from <code>x = 20</code> to <code>x = 10</code>, it should print</p>
+            </div>
+            <div class="block">
+              <pre class="language-text"><div class="block"><code>2^20        = 1048576</code></div><div class="block"><code>10^{0.3*20} = 1000000.0</code></div></pre>
+            </div>
+            <div class="block">
+              <p>If your solution to part 2. does not do this, modify your code so that it does.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="built-in-math-functions" class="anchor hanchor" href="#built-in-math-functions"><span class="hnumber">2</span>&nbsp;<span class="htext">Built-In Math Functions</span></a></h1>
+      </div>
+      <div class="block">
+        <p>These are functions that can be used without needing a package.</p>
+      </div>
+      <div class="block">
+        <pre><div class="block"><code>abs(a)    absolute value of a</code></div><div class="block"><code>min(a)    minimum value of a</code></div><div class="block"><code>max(a)    maximum value of a</code></div><div class="block"><code>round(a)  round a to nearest integer</code></div></pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="math-package-functions" class="anchor hanchor" href="#math-package-functions"><span class="hnumber">3</span>&nbsp;<span class="htext"><code>math</code> Package Functions</span></a></h1>
+      </div>
+      <div class="block">
+        <p>There are many other <a href="https://docs.python.org/3/library/math.html">math functions</a> that can be used. To use these functions, you need to <code>import</code> them, e.g.,</p>
+      </div>
+      <div class="block">
+        <pre class="language-Python"><div class="block"><code><span class="hljs-keyword">import</span> math                     <span class="hljs-comment"># Import the math module</span></code></div><div class="block"><code>b = math.log10(<span class="hljs-number">100</span>)</code></div><div class="block"><code>print(b)                        <span class="hljs-comment"># prints '2.0'</span></code></div><div class="block"><code>print(<span class="hljs-string">f"The value of b is <span class="hljs-subst">{b}</span>"</span>) <span class="hljs-comment"># prints 'The value of b is 2.0'</span></code></div></pre>
+      </div>
+      <div class="block">
+        <p>The meaning of <code>import</code> will be covered later. For now, think of it as a way of telling Python to add new capabilities.</p>
+      </div>
+      <div class="block">
+        <p>See also</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Section 1.4 of <a href="http://greenteapress.com/thinkpython2/thinkpython2.pdf">Think Python</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><a href="https://realpython.com/python-operators-expressions/">Real Python</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><a href="https://docs.python.org/3/library/math.html">Python 3 Math module documentation</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

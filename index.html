@@ -1,0 +1,1420 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Introduction to Computer Methods in Physics</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%220.9em%22 font-size=%22100%22&gt;📖&lt;/text&gt;&lt;/svg&gt;">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
+  <style>
+    #toc>ol ol {
+      display: none
+    }
+
+    body {
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png")
+    }
+
+    .body {
+      display: flex;
+      min-width: 50%;
+      max-height: 100%;
+      position: absolute;
+      background-image: url("https://rweigel.github.io/biedit/biedit/ui/img/paper.png");
+    }
+
+    #toc {
+      flex: 0 1 auto;
+      margin-top: 0em;
+      margin-right: 1em;
+      max-width: 12em;
+      overflow: hidden auto;
+    }
+
+    #toc .toctext {
+      color: darkblue;
+    }
+
+    #toc .toctext-empty {
+      min-width: 1em;
+      border-bottom: 1px solid blue;
+    }
+
+    #toc ol {
+      margin: 0.25em 0em 0em 0.5em;
+      list-style-type: decimal;
+      padding-inline-start: 1em;
+    }
+
+    #toc a {
+      text-decoration: none;
+    }
+
+    #display {
+      flex: 1 1 80%;
+      overflow: hidden auto;
+      overflow-wrap: break-word;
+    }
+
+    #display .abstract {
+      text-align: center;
+      font-size: 100%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display .title {
+      text-align: center;
+      font-size: 150%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+      margin-bottom: 0.2em;
+    }
+
+    #display .subtitle {
+      text-align: center;
+      font-size: 120%;
+      font-weight: bold;
+      color: black;
+      margin-top: 0.2em;
+    }
+
+    #display .date {
+      text-align: right;
+      color: black;
+    }
+
+    #display .block {
+      display: flex;
+      flex: 1 1 auto;
+    }
+
+    #display .block>.comment {
+      display: none;
+    }
+
+    #display .hr {
+      width: 100%;
+      height: 1px;
+      display: block;
+      margin: 0.5em;
+      border-top: 1px solid black;
+    }
+
+    #display a {
+      text-decoration-line: none;
+      text-decoration-color: black;
+      color: darkblue;
+    }
+
+    #display a.broken-internal-link {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 2px;
+      text-decoration-color: red;
+    }
+
+    #display span.broken-internal-link {
+      font-size: 0.75em;
+      color: red;
+    }
+
+    #display a:focus-visible {
+      outline: none;
+      background-color: yellow;
+    }
+
+    #display p {
+      width: 100%;
+      display: block;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display pre {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display h1 {
+      color: darkblue;
+      border-bottom: 2px solid darkblue;
+    }
+
+    #display h2 {
+      border-bottom: 1px solid black;
+    }
+
+    #display h3 {
+      border-bottom: 1px dotted black;
+    }
+
+    #display img {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      max-width: 100%;
+    }
+
+    figure {
+      display: block;
+      margin-block: 0em;
+      margin-inline: 0px;
+    }
+
+    details>summary {
+      font-weight: bold;
+    }
+
+    details {
+      padding-left: 0.5em;
+    }
+
+    details[open] {
+      border: 1px solid black;
+      padding: 0em 0em 0em 0.5em;
+    }
+
+    table {
+      padding: 0px;
+      display: block;
+      width: 100%;
+    }
+
+    table tr {
+      border-top: 1px solid rgb(204, 204, 204);
+      background-color: white;
+      margin: 0px;
+      padding: 0px;
+    }
+
+    table tr:nth-child(2n) {
+      background-color: rgb(248, 248, 248);
+    }
+
+    table tr th {
+      font-weight: bold;
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr td {
+      border: 1px solid rgb(204, 204, 204);
+      text-align: left;
+      margin: 0px;
+      padding: 6px 13px;
+    }
+
+    table tr th :first-child,
+    table tr td :first-child {
+      margin-top: 0px;
+    }
+
+    table tr th :last-child,
+    table tr td :last-child {
+      margin-bottom: 0px;
+    }
+
+    #display code {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.03);
+      border-radius: 0px;
+      white-space: pre-wrap;
+    }
+
+    #display code~.line-number {
+      margin-top: 3px;
+      margin-right: 3px;
+    }
+
+    #display pre {
+      width: 100%;
+      text-indent: 0.75em;
+      margin: 0.5em 0px;
+      white-space: pre-wrap;
+      border-left: 3px solid black;
+      background-color: rgba(0, 0, 0, 0.03);
+      line-height: 1.25;
+      overflow-x: clip;
+    }
+
+    #display pre code {
+      background-color: rgba(0, 0, 0, 0);
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display pre.language-python {}
+
+    #display li>div {
+      display: flex;
+    }
+
+    #display li {
+      min-height: 1em;
+      width: 100%;
+    }
+
+    #display ul {
+      width: 100%;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: 1em;
+      padding-left: 0.35em;
+    }
+
+    #display ul.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol {
+      width: 100%;
+      margin-left: 1em;
+      padding-left: 0.5em;
+    }
+
+    #display>.section>.block &>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display>.section>.block>ol.loose {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    #display>.section>.block>ol.compact {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ol.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.compact p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    #display ul.loose p {
+      margin-top: 0.25em;
+      margin-bottom: 0.25em;
+    }
+
+    .inline-html .block .block-info {
+      display: none;
+    }
+
+    .inline-html {
+      width: 100%;
+    }
+
+    .section>.block ol~.block-info {}
+
+    .section>.block ul~.block-info {}
+
+    .section>.block pre~.block-info {}
+
+    .section>.block code~.block-info {}
+
+    pre .block-info {
+      font-size: 8px;
+      text-align: right;
+      text-indent: 0px;
+    }
+
+    .block-info {
+      text-align: right;
+      width: 24px;
+      font-family: monospace;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      font-size: 8px;
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      border-right: 1px solid black;
+    }
+
+    .blockquote {
+      width: 100%;
+      display: block;
+      margin: 1em;
+      border: 1px solid black;
+      padding: 1em;
+      border-radius: 0.5em;
+    }
+
+    .inline {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .latex-underline {
+      text-decoration: underline;
+    }
+
+    .katex {
+      font-size: inherit !important;
+    }
+
+    .katex-display {
+      text-align: center;
+      margin: 0em;
+      font-size: 1em !important;
+    }
+
+    .katex-display.fleqn>.katex {
+      padding-left: 0em;
+      margin: 0em;
+    }
+
+    .katex-warning {
+      border-right: 0.5em solid red;
+    }
+
+    .katex-error-expression {}
+
+    .katex-error-message {
+      color: red;
+    }
+
+    .page-break {
+      break-after: page;
+      width: 100%;
+      font-size: 0px;
+      border-top: 1px dotted black;
+    }
+
+    .solutionsfalse {
+      display: none;
+    }
+
+    .solutionstrue {
+      display: block;
+    }
+
+    @media print {
+      * {
+        overflow: visible !important;
+      }
+
+      @page {
+        size: auto;
+        margin: 0.5in 0.75in 0.75in;
+      }
+
+      body,
+      html {
+        margin: 0px;
+        padding: 0px;
+        color: rgb(0, 0, 0);
+        background-color: rgb(255, 255, 255);
+        overflow: auto;
+        display: inline;
+      }
+
+      .page-break {
+        border-top-width: medium;
+        border-top-style: none;
+        border-top-color: currentcolor;
+      }
+
+      .body {
+        display: inline;
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        width: 100%;
+        margin-block: 0.1em;
+      }
+
+      h1 {
+        font-size: 1.25em;
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      h2 {
+        font-size: 1.15em;
+        border-bottom: 1px solid black;
+      }
+
+      h3 {
+        font-size: 1.1em;
+      }
+
+      h4,
+      h5,
+      h6 {
+        font-size: 1.05em;
+      }
+
+      .md-toc {
+        break-inside: avoid;
+        font-size: 14px;
+      }
+
+      pre {
+        break-inside: avoid;
+      }
+
+      p {
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+
+      #toc {
+        display: none;
+        font-size: 100%;
+        margin: 0px;
+        width: 100%;
+        overflow-y: hidden;
+        padding-left: 0px;
+        padding-right: 0px;
+      }
+
+      #display {
+        margin-left: 0em;
+        width: 100%;
+        padding-left: 0px;
+        padding-right: 0px;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        overflow-wrap: break-word;
+      }
+
+      .katex .hide-tail {
+        overflow: hidden !important;
+      }
+
+      .katex {
+        font: 1em / 1.1 KaTeX_Main, "Times New Roman", serif;
+        white-space: nowrap;
+        text-indent: 0px;
+        text-rendering: auto;
+      }
+
+      .katex-display {
+        margin-top: 0px !important;
+        font-size: 1em !important;
+      }
+    }
+  </style>
+  <script>
+    function tocClickListen() {
+      let hs = document.querySelectorAll('#toc > ol ol');
+      let el, ns;
+      for (let i = 0; i < hs.length; i++) {
+        if (hs[i].previousElementSibling) {
+          el = hs[i].previousElementSibling.firstElementChild;
+          if (el.length == 0) {
+            continue;
+          }
+          el.addEventListener('click', event => {
+            ns = event.target.parentNode.nextElementSibling;
+            if (!ns) return;
+            if (ns.style.display === 'none') {
+    ns.style.display = 'block';
+            } else
+            {
+    ns.style.display = 'none';}
+          });
+        }
+      }
+    }
+    if (
+        document.readyState === "complete" ||
+        (document.readyState !== "loading" && 
+          !document.documentElement.doScroll)
+    ) {
+      tocClickListen();
+    } else {
+      document.addEventListener("DOMContentLoaded", tocClickListen);
+    }
+  </script>
+</head>
+
+<body class="body">
+  <div id="toc" style="min-width: 5em;">
+    <ol>
+      <li>
+        <a href="#course-information">
+          <span class="toctext">Course Information</span>
+        </a>
+      </li>
+      <li>
+        <a href="#notes">
+          <span class="toctext">Notes</span>
+        </a>
+      </li>
+      <li>
+        <a href="#class-log">
+          <span class="toctext">Class Log</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#wednesday-may-5th">
+              <span class="toctext">Wednesday, May 5th</span>
+            </a>
+          </li>
+          <li>
+            <a href="#monday-may-3rd">
+              <span class="toctext">Monday, May 3rd</span>
+            </a>
+          </li>
+          <li>
+            <a href="#monday-january-25th">
+              <span class="toctext">Monday, January 25th</span>
+            </a>
+          </li>
+          <li>
+            <a href="#wednesday-january-20th">
+              <span class="toctext">Wednesday, January 20th</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#draft-schedule">
+          <span class="toctext">Draft Schedule</span>
+        </a>
+      </li>
+      <li>
+        <a href="#motivation-and-learning-outcomes">
+          <span class="toctext">Motivation and Learning Outcomes</span>
+        </a>
+      </li>
+      <li>
+        <a href="#feedback">
+          <span class="toctext">Feedback</span>
+        </a>
+      </li>
+      <li>
+        <a href="#methods-of-instruction">
+          <span class="toctext">Methods of Instruction</span>
+        </a>
+      </li>
+      <li>
+        <a href="#textbook">
+          <span class="toctext">Textbook</span>
+        </a>
+      </li>
+      <li>
+        <a href="#evaluation">
+          <span class="toctext">Evaluation</span>
+        </a>
+      </li>
+      <li>
+        <a href="#course-specific-policies">
+          <span class="toctext">Course-Specific Policies</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#collaboration">
+              <span class="toctext">Collaboration</span>
+            </a>
+          </li>
+          <li>
+            <a href="#ai-and-other-resources-on-homework-solutions">
+              <span class="toctext">AI and Other Resources on Homework Solutions</span>
+            </a>
+          </li>
+          <li>
+            <a href="#communication">
+              <span class="toctext">Communication</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#common-policies">
+          <span class="toctext">Common Policies</span>
+        </a>
+        <ol class="toc" style="display: none;">
+          <li>
+            <a href="#academic-standards">
+              <span class="toctext">Academic Standards</span>
+            </a>
+          </li>
+          <li>
+            <a href="#accommodations-for-students-with-disabilities">
+              <span class="toctext">Accommodations for Students with Disabilities</span>
+            </a>
+          </li>
+          <li>
+            <a href="#ferpa-and-use-of-gmu-email-addresses-for-course-communication">
+              <span class="toctext">FERPA and Use of GMU Email Addresses for Course Communication</span>
+            </a>
+          </li>
+          <li>
+            <a href="#title-ix-and-non-discrimination-access-and-compliance-with-george-mason-s-nondiscrimination-policies">
+              <span class="toctext">Title IX and Non-Discrimination: Access and Compliance with George Mason’s Nondiscrimination Policies</span>
+            </a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#university-resources">
+          <span class="toctext">University Resources</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <div id="display">
+    <div class="section">
+      <div class="block">
+        <p class="title">Introduction to Computer Methods in Physics</p>
+      </div>
+      <div class="block">
+        <p class="subtitle">PHYS 251<br>Spring, 2027</p>
+      </div>
+      <div class="block">
+        <div class="comment">%<a href="https://stearnscenter.gmu.edu/knowledge-center/designing-your-syllabus/">https://stearnscenter.gmu.edu/knowledge-center/designing-your-syllabus/</a></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="course-information" class="anchor hanchor" href="#course-information"><span class="hnumber">1</span>&nbsp;<span class="htext">Course Information</span></a></h1>
+      </div>
+      <div class="block">
+        <p>M, W 10:30 Enterprise 274; First class W Jan 20 last Mon May 3rd</p>
+      </div>
+      <div class="block">
+        <ul class="loose">
+          <li>
+            <div class="block">
+              <p><strong>Day and Time</strong>: M/W 10:30 - 11:15 am</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Location</strong>: Enterprise 274</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Instructor</strong>: Bob Weigel (“why-gull”) &lt;<a href="mailto:rweigel@gmu.edu">rweigel@gmu.edu</a>&gt;</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Learning Assitant</strong>: Deven Linthicum &lt;<a href="mailto:dlinthi@gmu.edu">dlinthi@gmu.edu</a>&gt;</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Office Hour</strong>: M/W 9:30-10:30 am, 259 Planetary Hall</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Course URL</strong>: <a href="http://rweigel.github.io/phys251">http://rweigel.github.io/phys251</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Credits</strong>: 3 (Lecture)</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Prerequisite</strong>: PHYS 160 or PHYS 170</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><strong>Catalog Description</strong>: Introduction to using computers in physics based on examples from mechanics and astronomy. Fulfills Mason Core requirement in information technology (all except ethics).</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="comment">%Quizzes: %<a href="quizzes/q1.html">1</a> | %<a href="quizzes/q2.html">2</a> | %<a href="quizzes/q3.html">3</a> | %<a href="quizzes/q4.html">4</a> |</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="notes" class="anchor hanchor" href="#notes"><span class="hnumber">2</span>&nbsp;<span class="htext">Notes</span></a></h1>
+      </div>
+      <div class="block">
+        <p>This list will be extended as topics are covered.</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p><a href="notes/print.html">print</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><a href="math/math.html">math</a> </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="class-log" class="anchor hanchor" href="#class-log"><span class="hnumber">3</span>&nbsp;<span class="htext">Class Log</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="wednesday-may-5th" class="anchor hanchor" href="#wednesday-may-5th"><span class="hnumber">3.1</span>&nbsp;<span class="htext">Wednesday, May 5th</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Final Exam from 10:30 am - 1:15 pm in regular classroom. (<a href="https://registrar.gmu.edu/spring-2027-final-exam-schedule/">Full final exam schedule</a>)</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="monday-may-3rd" class="anchor hanchor" href="#monday-may-3rd"><span class="hnumber">3.2</span>&nbsp;<span class="htext">Monday, May 3rd</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Last class</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="monday-january-25th" class="anchor hanchor" href="#monday-january-25th"><span class="hnumber">3.3</span>&nbsp;<span class="htext">Monday, January 25th</span></a></h2>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p><a href="quizzes/q1.html">Quiz #1</a> covering <a href="notes/print.html">print</a> and <a href="math/math.html">math</a>. The 20-minute quiz will be at the start of class unless there are questions about the topics covered.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Cover</p>
+            </div>
+            <div class="block">
+              <ul class="compact">
+                <li>
+                  <div class="block">
+                    <p><a href="notes/logic.html">logic</a></p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p><a href="notes/if.html">if</a></p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p><a href="notes.lists.html">lists</a></p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>[data-types]</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>[functions]</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>[methods]</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>[modules]</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>[objects]</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>[attributes]</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="wednesday-january-20th" class="anchor hanchor" href="#wednesday-january-20th"><span class="hnumber">3.4</span>&nbsp;<span class="htext">Wednesday, January 20th</span></a></h2>
+      </div>
+      <div class="block">
+        <p>First class</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Introductions</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Course logistics</p>
+            </div>
+            <div class="block">
+              <ul class="compact">
+                <li>
+                  <div class="block">
+                    <p>I don’t use Canvas. Everything needed for this course is linked to from this page.</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>Cover syllabus (this page)</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>Discord for communication; see email for invite code</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p>Installing <a href="https://www.spyder-ide.org/download">Spyder Interactive Development Environment (IDE)</a>, which comes with a Python interpreter. Later, I will show you how to install additional Python packages.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Discussion of email question (“LLMs can produce software programs 10x faster and 10x better than humans. Why should we learn to program?”)</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="comment" style="">% 1. The question is similar to “most working engineers don’t use calculus, why should they take three semesters of calculus in college?” % 2. I don’t know the future % 3. Programers use compilers but don’t know how they work % 4. When I manage students, I have to review their code. With AI, it is if I have 10 students. I don’t have time to understand everything they did. % 5. If I give two people a programming task, the ones with programming experience write better prompts and get better results. They know what can be done and how to ask for it. </div>
+      </div>
+      <div class="block">
+        <div class="comment" style="">% In summary, I don’t know.</div>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Cover</p>
+            </div>
+            <div class="block">
+              <ul class="compact">
+                <li>
+                  <div class="block">
+                    <p><a href="notes/print.html">print</a></p>
+                  </div>
+                </li>
+                <li>
+                  <div class="block">
+                    <p><a href="math/math.html">math</a> </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="draft-schedule" class="anchor hanchor" href="#draft-schedule"><span class="hnumber">4</span>&nbsp;<span class="htext">Draft Schedule</span></a></h1>
+      </div>
+      <div class="block">
+        <p>The first four weeks of this course involve learning the core Python programming features that are needed to numerically solve physical problems and perform basic data analysis.</p>
+      </div>
+      <div class="block">
+        <p>The remainder of the class involves solving writing programs to numerically solve problems encountered in a first-year undergraduate physics course (mechanics).</p>
+      </div>
+      <div class="block">
+        <p>Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. Only two numerical techniques are covered: numerical integration and numerical solutions to differential equations.</p>
+      </div>
+      <div class="block">
+        <p>The number of methods and the number of topics covered in this course is intentionally not large; an emphasis is placed on mastery and a deep understanding of fundamentals. A significant emphasis is placed on developing an intuition for how to develop a program for different types of problems, how to determine if the numerical solution is sensible, and how to predict features of the expected solution to a problem based on physical reasoning and theory.</p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Week 1: Overview, introduction, and software; assignment and arrays</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 2: Control statements and 1-D iteration</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 3: Matrices and iteration in 2-D</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 4: Numerical integration applied to work and kinematics</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 5: Introduction to numerical solutions of rate-of-change problems</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 6: Solving kinematic equations in 1-D</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 7: Midterm and Midterm review</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 8: Solving kinematic equations in 2-D</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 9: Solving 1-D harmonic oscillator problems</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 9: Solving 1-D harmonic oscillator problems</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 10: Collisions in 1-D</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 11: Collisions in 1-D</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 12: Interpolation in 1- and 2-D</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 13: Streamlines and field lines</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Week 14: Synthesis problem or reading/writing ASCII files</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="motivation-and-learning-outcomes" class="anchor hanchor" href="#motivation-and-learning-outcomes"><span class="hnumber">5</span>&nbsp;<span class="htext">Motivation and Learning Outcomes</span></a></h1>
+      </div>
+      <div class="block">
+        <p><strong>Motivation</strong></p>
+      </div>
+      <div class="block">
+        <p><strong>Learning Objectives</strong></p>
+      </div>
+      <div class="block">
+        <ul class="loose">
+          <li>
+            <div class="block">
+              <p>To develop proficiency with basic programming syntax in a high-level procedural programming language (Python).</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>To use a programming language to numerically solve basic physics and engineering problems encountered in first-year coursework.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>To be proficient in developing ideas for ways to predict expected features of a solution to a problem that can be only solved numerically.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>To be proficient in developing ideas for ways to determine if a numerical solution is physically reasonable or correct.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>To use a programming language to analyze and visualize data.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>To have experience using packages for one or more programming languages to solve advanced programming and data analysis problems that will be encountered in the physics and engineering curriculum.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>To develop proficiency in troubleshooting, debugging, validation, and verification of computer programs.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>To develop and analyze the results of numerical experiments of physical systems.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="feedback" class="anchor hanchor" href="#feedback"><span class="hnumber">6</span>&nbsp;<span class="htext">Feedback</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Anonymous feedback may be provided in <a href="https://docs.google.com/document/d/1UT8FGnJPvE87VWi5o9PjKZTD6IWPMtnENjgJ0ct0-Rs/_remove_">a Google Doc</a>. You must remove the <code>_remove_</code> in the URL to see this document. Open in Incognito Mode if you want to be anonymous.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="methods-of-instruction" class="anchor hanchor" href="#methods-of-instruction"><span class="hnumber">7</span>&nbsp;<span class="htext">Methods of Instruction</span></a></h1>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>In-class time will be approximately 50% lecture/demonstration and 50% in-class discussion.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>I usually have you do a reading and solve a basic problem on a new topic before I discuss it in class. I find content that I present “sticks” if students have experimented with the concepts before I discuss them.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>You will be asked to participate in class discussions during class and on Discord. Talking and writing about statistics will help you understand statistics.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Homework assignments will be approximately 50% hand-written and 50% programs. I will ask students to present their solutions during class and for others to comment.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>After the midterm, students will propose a project, and part of each subsequent homework assignment will be an additional analysis related to your project. The required analysis will be based on what you propose and ideas that are generated when you give a brief (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">∼</span></span></span></span>5–minute) update on your progress.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="blockquote">
+          <p>This instruction style, including how homework questions are written, is sometimes difficult and frustrating for one or two students per semester. Please feel free to meet with me if this is the case.</p>
+        </div>
+      </div>
+      <div class="block">
+        <div class="comment">%* I give detailed solutions to homework problems. However, I will not always be able to provide detailed feedback or identify many errors in your code. I will discuss general types of issues that I observed on the homework problems during class.</div>
+      </div>
+      <div class="block">
+        <div class="comment">%I may ask you to meet with me to explain your reasoning on your homework. I will comment on your how you solved the problem and how you presented your results. Like ordinary writing, they can always be improved. I want you to leave this class knowing how a working scientist organizes analyses and presents results.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="textbook" class="anchor hanchor" href="#textbook"><span class="hnumber">8</span>&nbsp;<span class="htext">Textbook</span></a></h1>
+      </div>
+      <div class="block">
+        <p>There is not a single textbook that covers all of the material in this course. I will provide hand–outs or links to references for each topic covered.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="evaluation" class="anchor hanchor" href="#evaluation"><span class="hnumber">9</span>&nbsp;<span class="htext">Evaluation</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="course-specific-policies" class="anchor hanchor" href="#course-specific-policies"><span class="hnumber">10</span>&nbsp;<span class="htext">Course-Specific Policies</span></a></h1>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="collaboration" class="anchor hanchor" href="#collaboration"><span class="hnumber">10.1</span>&nbsp;<span class="htext">Collaboration</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Students may collaborate on homework. However, they may not turn in identical solutions. I expect you to work out a solution in your own way and in your own style first and then collaborate with students to check your results and modify your solutions as needed.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="ai-and-other-resources-on-homework-solutions" class="anchor hanchor" href="#ai-and-other-resources-on-homework-solutions"><span class="hnumber">10.2</span>&nbsp;<span class="htext">AI and Other Resources on Homework Solutions</span></a></h2>
+      </div>
+      <div class="block">
+        <p>You may use any resource, including AI, for your homework solutions.</p>
+      </div>
+      <div class="block">
+        <p><strong>Recommendations</strong></p>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Try to solve the problem first with as little assistance as possible, ideally only looking up the definitions of functions. You will never get good at crosswords or Sodoku if you look up each answer with little thought. Be Vigilant!</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>If you use AI to review your code, keep track of the corrections it makes. Try to come up with an explanation on your own for why its method is better. Be Vigilant!</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="block">
+        <p><strong>Requirements</strong></p>
+      </div>
+      <div class="block">
+        <ol class="loose">
+          <li>
+            <div class="block">
+              <p>Document specifically where you used AI or another resource.</p>
+            </div>
+            <div class="block">
+              <p>Example (in class)</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Understand every line of analysis code you submit<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span>. If I see advanced programming techniques that I suspect that you don’t understand, I will deduct points ask you in person to explain the technique during my office hour if you feel that you did not understand the technique. If I am satisfied that you understand the code, I will remove the deduction.</p>
+            </div>
+            <div class="block">
+              <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span> An exception is plotting code.</p>
+            </div>
+            <div class="block">
+              <p>Example (in class)</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="communication" class="anchor hanchor" href="#communication"><span class="hnumber">10.3</span>&nbsp;<span class="htext">Communication</span></a></h2>
+      </div>
+      <div class="block">
+        <p>If you have a question whose answer may be of interest to other students, please post it to Discord and make it visible to other students. (You can post anonymously, if desired.)</p>
+      </div>
+      <div class="block">
+        <p>If you need to communicate with me about something private, please send it to <code>rweigel@gmu.edu</code> from your MasonLive email address.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="common-policies" class="anchor hanchor" href="#common-policies"><span class="hnumber">11</span>&nbsp;<span class="htext">Common Policies</span></a></h1>
+      </div>
+      <div class="block">
+        <p>Common Policies Affecting All Courses at George Mason University All Courses at George Mason University</p>
+      </div>
+      <div class="block">
+        <p>Source: <a href="https://stearnscenter.gmu.edu/home/gmu-common-course-policies/">https://stearnscenter.gmu.edu/home/gmu-common-course-policies/</a></p>
+      </div>
+      <div class="block">
+        <p>Updated for August 2026</p>
+      </div>
+      <div class="block">
+        <p>These four policies affect students in all courses at George Mason University. This Course Policy Addendum must be made available to students in all courses (see <a href="https://catalog.gmu.edu/policies/academic/course-information/#AP-2-5">Catalog Policy AP.2.5</a>).</p>
+      </div>
+      <div class="block">
+        <p>Additional policies affecting this course, and additional resources or guidance regarding these policies, may be provided to students by the instructor.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="academic-standards" class="anchor hanchor" href="#academic-standards"><span class="hnumber">11.1</span>&nbsp;<span class="htext">Academic Standards</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Academic Standards exist to promote authentic scholarship, support the institution’s goal of maintaining high standards of academic excellence, and encourage continued ethical behavior of faculty and students to cultivate an educational community which values integrity and produces graduates who carry this commitment forward into professional practice.</p>
+      </div>
+      <div class="block">
+        <p>As members of the George Mason University community, we are committed to fostering an environment of trust, respect, and scholarly excellence. Our academic standards are the foundation of this commitment, guiding our behavior and interactions within this academic community. The practices for implementing these standards adapt to modern practices, disciplinary contexts, and technological advancements. Our standards are embodied in our courses, policies, and scholarship, and are upheld in the following principles: </p>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Honesty: Providing accurate information in all academic endeavors, including communications, assignments, and examinations.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Acknowledgement: Giving proper credit for all contributions to one’s work. This involves the use of accurate citations and references for any ideas, words, or materials created by others in the style appropriate to the discipline. It also includes acknowledging shared authorship in group projects, co-authored pieces, and project reports. </p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Uniqueness of Work: Ensuring that all submitted work is the result of one’s own effort and is original, including free from self-plagiarism. This principle extends to written assignments, code, presentations, exams, and all other forms of academic work. </p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Violations of these standards—including but not limited to plagiarism, fabrication, and cheating—are taken seriously and will be addressed in accordance with university policies. The process for reporting, investigating, and adjudicating violations is <a href="https://academicstandards.gmu.edu/">outlined in the university’s procedures</a>. Consequences of violations may include academic sanctions, disciplinary actions, and other measures necessary to uphold the integrity of our academic community. </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="block">
+        <p>The principles outlined in these academic standards reflect our collective commitment to upholding the highest standards of honesty, acknowledgement, and uniqueness of work. By adhering to these principles, we ensure the continued excellence and integrity of George Mason University’s academic community. </p>
+      </div>
+      <div class="block">
+        <p><strong>Student responsibility</strong>: Students are responsible for understanding how these general expectations regarding academic standards apply to each course, assignment, or exam they participate in; students should ask their instructor for clarification on any aspect that is not clear to them.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="accommodations-for-students-with-disabilities" class="anchor hanchor" href="#accommodations-for-students-with-disabilities"><span class="hnumber">11.2</span>&nbsp;<span class="htext">Accommodations for Students with Disabilities</span></a></h2>
+      </div>
+      <div class="block">
+        <p>Disability Services at George Mason University is committed to upholding the letter and spirit of the laws that ensure equal treatment of people with disabilities. Under the administration of University Life, Disability Services implements and coordinates reasonable accommodations and disability-related services that afford equal access to university programs and activities. Students can begin the registration process with Disability Services at any time during their enrollment at George Mason University. If you are seeking accommodations, please visit <a href="https://ds.gmu.edu/">https://ds.gmu.edu/</a> for detailed information about the Disability Services registration process. Disability Services is located in Student Union Building I (SUB I), Suite 2500. Email: <a href="mailto:ods@gmu.edu">ods@gmu.edu</a>. Phone: (703) 993-2474.</p>
+      </div>
+      <div class="block">
+        <p>Student responsibility: Students are responsible for registering with Disability Services and communicating about their approved accommodations with their instructor in advance of any relevant class meeting, assignment, or exam.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="ferpa-and-use-of-gmu-email-addresses-for-course-communication" class="anchor hanchor" href="#ferpa-and-use-of-gmu-email-addresses-for-course-communication"><span class="hnumber">11.3</span>&nbsp;<span class="htext">FERPA and Use of GMU Email Addresses for Course Communication</span></a></h2>
+      </div>
+      <div class="block">
+        <p>The <a href="https://studentprivacy.ed.gov/ferpa">Family Educational Rights and Privacy Act (FERPA)</a> governs the disclosure of <a href="https://registrar.gmu.edu/ferpa/">education records for eligible students</a> and is an essential aspect of any course. <strong>Students must use their GMU email account</strong> to receive important University information, including communications related to this class. Instructors will not respond to messages sent from or send messages regarding course content to a non-GMU email address.</p>
+      </div>
+      <div class="block">
+        <p><strong>Student responsibility</strong>: Students are responsible for checking their GMU email regularly for course-related information, and/or ensuring that GMU email messages are forwarded to an account they do check.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h2><a name="title-ix-and-non-discrimination-access-and-compliance-with-george-mason-s-nondiscrimination-policies" class="anchor hanchor" href="#title-ix-and-non-discrimination-access-and-compliance-with-george-mason-s-nondiscrimination-policies"><span class="hnumber">11.4</span>&nbsp;<span class="htext">Title IX and Non-Discrimination: Access and Compliance with George Mason’s Nondiscrimination Policies</span></a></h2>
+      </div>
+      <div class="block">
+        <p>George Mason University is committed to providing a safe and non-discriminatory learning, living, and working environment across all educational programs, services, and activities for all members of the University community. University educational programs, services, and activities will be free from discrimination on the basis of race, color, religion, ethnic national origin (including shared ancestry and/or ethnic characteristics), sex, disability, military status (including veteran status), sexual orientation, gender identity, gender expression, age, marital status, pregnancy status, genetic information, or any other characteristic protected by law.</p>
+      </div>
+      <div class="block">
+        <p><strong>Required Reporting</strong></p>
+      </div>
+      <div class="block">
+        <p><strong>All non-confidential employees, including your faculty members, have a legal requirement to report all relevant details, obtained directly or indirectly, about any incident of discrimination or harassment, including Title IX Prohibited Conduct, to the Office of Access, Compliance, and Community (OACC), which includes the Title IX Coordinator.</strong></p>
+      </div>
+      <div class="block">
+        <p>Reportable Conduct by an employee, a student, or a third party includes:</p>
+      </div>
+      <div class="block">
+        <ul class="loose">
+          <li>
+            <div class="block">
+              <p>Discrimination and harassment under Title VI or Title VII, which can include unequal and unfavorable treatment in the educational/work environment or conduct (oral, written, graphic) that is physically threatening, harmful, or humiliating.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Prohibited Conduct under Title IX, which can include sexual harassment, sexual assault, gender-based stalking, or dating/domestic violence.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="block">
+        <p>Upon notification, OACC professionals will assess the report and determine if outreach is required. If outreach is required, the potentially harmed individual (the “Complainant”) will receive a communication, likely in the form of an email, with an offer to meet with a representative of the appropriate team.</p>
+      </div>
+      <div class="block">
+        <p><strong>Applicable Policies and Resources</strong></p>
+      </div>
+      <div class="block">
+        <ul class="loose">
+          <li>
+            <div class="block">
+              <p><a href="https://oacc.gmu.edu/access-services/non-discrimination">University Policy 1201</a>: Non-Discrimination; Contact <a href="mailto:masoneo@gmu.edu">masoneo@gmu.edu</a> with related questions.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><a href="https://universitypolicy.gmu.edu/policies/sexual-harassment-policy/">University Policy 1202</a>: Sexual and Gender-Based Harassment and Other Interpersonal Violence; Contact <a href="mailto:titleix@gmu.edu">titleix@gmu.edu</a> with related questions.</p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p><a href="https://universitypolicy.gmu.edu/policies/prohibited-relationships-with-students/">University Policy 1204</a>: Prohibited Relationships with Students; General questions may be directed to OACC at <a href="mailto:oacc@gmu.edu">oacc@gmu.edu</a>, or by phone at 703-993-8730, or in person on the Fairfax campus in Aquia 373 or at Mason Square in Van Metre Hall Suite 222.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="block">
+        <p><strong>Student opportunity</strong>: If you prefer to speak to someone confidentially, please contact one of Mason’s confidential employees in <a href="https://ssac.gmu.edu/">Student Support and Advocacy</a> (SSAC), <a href="https://caps.gmu.edu/">Counseling and Psychological Services</a> (CAPS), <a href="https://shs.gmu.edu/">Student Health Services</a> (SHS), and/or the <a href="https://ombuds.gmu.edu/">Office of the University Ombudsperson</a>.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="block">
+        <h1><a name="university-resources" class="anchor hanchor" href="#university-resources"><span class="hnumber">12</span>&nbsp;<span class="htext">University Resources</span></a></h1>
+      </div>
+      <div class="block">
+        <ul class="compact">
+          <li>
+            <div class="block">
+              <p>Learning Services <a href="https://learningservices.gmu.edu/">https://learningservices.gmu.edu/</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Student Support and Advocacy Center <a href="https://ssac.gmu.edu/">https://ssac.gmu.edu/</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="block">
+              <p>Counseling and Psychological Services <a href="https://caps.gmu.edu/">https://caps.gmu.edu/</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

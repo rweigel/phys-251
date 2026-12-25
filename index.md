@@ -9,8 +9,8 @@ Subtitle: PHYS 251<br>Spring, 2027
 M, W 10:30 Enterprise 274; First class W Jan 20 last Mon May 3rd
 * **Day and Time**: M/W 10:30 - 11:15 am
 * **Location**: Enterprise 274
-* **Instructor**: Bob Weigel
-* **Email**: [rweigel@gmu.edu](mailto:rweigel@gmu.edu)
+* **Instructor**: Bob Weigel ("why-gull") <[rweigel@gmu.edu](mailto:rweigel@gmu.edu)>
+* **Learning Assitant**: Deven Linthicum <[dlinthi@gmu.edu](mailto:dlinthi@gmu.edu)>
 * **Office Hour**: M/W 9:30-10:30 am, 259 Planetary Hall
 * **Course URL**: [http://rweigel.github.io/phys251](http://rweigel.github.io/phys251)
 * **Credits**: 3 (Lecture)
@@ -18,37 +18,77 @@ M, W 10:30 Enterprise 274; First class W Jan 20 last Mon May 3rd
 
 * **Catalog Description**: Introduction to using computers in physics based on examples from mechanics and astronomy. Fulfills Mason Core requirement in information technology (all except ethics).
 
-[Class Notes](notes.html)
+%Quizzes: 
+%[1](quizzes/q1.html) |
+%[2](quizzes/q2.html) |
+%[3](quizzes/q3.html) |
+%[4](quizzes/q4.html) |
+
+
+# Notes
+
+This list will be extended as topics are covered.
+
+* [print](notes/print.html)
+* [math](math/math.html) 
 
 # Class Log
 
-# Wednesday, May 5th
+## Wednesday, May 5th
 
-Final Exam from 10:30 am - 1:15 pm in regular classroom.
+Final Exam from 10:30 am - 1:15 pm in regular classroom. ([Full final exam schedule](https://registrar.gmu.edu/spring-2027-final-exam-schedule/))
 
-([Full final exam schedule](https://registrar.gmu.edu/spring-2027-final-exam-schedule/))
-
-# Monday, May 3rd
+## Monday, May 3rd
 
 Last class
 
-# Wednesday, January 20th
+## Monday, January 25th
+
+* [Quiz #1](quizzes/q1.html) covering [print](notes/print.html) and [math](math/math.html). The 20-minute quiz will be at the start of class unless there are questions about the topics covered.
+* Cover
+  * [logic](notes/logic.html)
+  * [if](notes/if.html)
+  * [lists](notes.lists.html)
+  * [data-types]
+  * [functions]
+  * [methods]
+  * [modules]
+  * [objects]
+  * [attributes]
+
+## Wednesday, January 20th
 
 First class
 
-* Cover syllabus
-* Discord for communication; see email for invite code
-* Installing [Spyder Interactive Development Environment (IDE)](https://www.spyder-ide.org/download), which comes with a Python interpreter. Later, I will show you how to install additional Python packages.
+* Introductions
+* Course logistics
+  * I don't use Canvas. Everything needed for this course is linked to from this page.
+  * Cover syllabus (this page)
+  * Discord for communication; see email for invite code
+  * Installing [Spyder Interactive Development Environment (IDE)](https://www.spyder-ide.org/download), which comes with a Python interpreter. Later, I will show you how to install additional Python packages.
+* Discussion of email question ("LLMs can produce software programs 10x faster and 10x better than humans. Why should we learn to program?")
+
+% 1. The question is similar to "most working engineers don't use calculus, why should they take three semesters of calculus in college?"
+% 2. I don't know the future
+% 3. Programers use compilers but don't know how they work
+% 4. When I manage students, I have to review their code. With AI, it is if I have 10 students. I don't have time to understand everything they did. 
+% 5. If I give two people a programming task, the ones with programming experience write better prompts and get better results. They know what can be done and how to ask for it. 
+
+% In summary, I don't know.
+
 * Cover
-** Definitions: IDE, Python Interpreter, Python package, Command Line, Standard Out
-** Printing
-** Numerical calculations
+  * [print](notes/print.html)
+  * [math](math/math.html) 
 
 # Draft Schedule
 
-The first four weeks of this course involve learning the programming features that are needed to solve physical problems. The remainder of the class involves solving writing programs to solve problems encountered in a first-year undergraduate physics course (mechanics).
+The first four weeks of this course involve learning the core Python programming features that are needed to numerically solve physical problems and perform basic data analysis.
 
-Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. Only two numerical techniques are covered: numerical integration and numerical solutions to differential equations. The number of methods and the number of topics covered in this course is intentionally not large; an emphasis is placed on mastery and a deep understanding of fundamentals. A significant emphasis is placed on developing an intuition for how to develop a program for different types of problems, how to determine if the numerical solution is sensible, and how to predict features of the expected solution to a problem based on physical reasoning and theory.
+The remainder of the class involves solving writing programs to numerically solve problems encountered in a first-year undergraduate physics course (mechanics).
+
+Some of the problems that you will solve will have analytic solutions while others will not and a numerical method is needed to solve them. Only two numerical techniques are covered: numerical integration and numerical solutions to differential equations.
+
+The number of methods and the number of topics covered in this course is intentionally not large; an emphasis is placed on mastery and a deep understanding of fundamentals. A significant emphasis is placed on developing an intuition for how to develop a program for different types of problems, how to determine if the numerical solution is sensible, and how to predict features of the expected solution to a problem based on physical reasoning and theory.
 
 * Week 1: Overview, introduction, and software; assignment and arrays
 * Week 2: Control statements and 1-D iteration
